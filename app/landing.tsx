@@ -1,3 +1,4 @@
+import { SafeAreaView } from '@/components/SafeAreaView';
 import database from '@/model/database';
 import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
@@ -39,16 +40,18 @@ export default function Landing() {
   }, [])
 
   return (
-    <View className="flex-1 items-center justify-center text-red">
-      <Text className="text-xl font-poppinsSemiBold text-text">
-        Landing
-      </Text>
-      <Text className="text-lg mt-4 text-muted">Things: {things.length}</Text>
-      {things.map((thing, index) => (
-        <Text key={thing.id || index} className="text-base mt-2 text-text">
-          {thing.content}
+    <SafeAreaView className="flex-1 bg-bg">
+      <View className="flex-1 flex-col items-center justify-center">
+        <Text className="text-xl font-poppinsSemiBold text-text text-blue-400">
+          Landing
         </Text>
-      ))}
-    </View>
+        <Text className="text-lg mt-4 text-muted">Things: {things.length}</Text>
+        {things.map((thing, index) => (
+          <Text key={thing.id || index} className="text-base mt-2 text-text">
+            {thing.content}
+          </Text>
+        ))}
+      </View>
+    </SafeAreaView>
   );
 }
