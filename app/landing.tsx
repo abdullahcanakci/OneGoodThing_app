@@ -1,11 +1,54 @@
+import database from '@/model/database';
+import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 
-export default function HomeScreen() {
+export default function Landing() {
+  const [things, setThings] = useState<any[]>([])
+
+  useEffect(() => {
+    // const createThing = async () => {
+    //   try {
+    //     await database.write(async () => {
+    //     const t = await database.get('things').create(thing => {
+    //       thing.content = 'lorem ipsum'
+    //     })
+
+    //     console.log('Created thing:', t)
+    //     })
+        
+    //   } catch (error) {
+    //     console.error('Error creating thing:', error)
+    //   }
+    // }
+    
+    // createThing()
+  }, [])
+
+  useEffect(() => {
+    const read = async () => {
+      try {
+        const x = await database.get('things').query().fetch()
+        setThings(x)
+        console.log('Fetched things:', x)
+      } catch (error) {
+        console.error('Error fetching things:', error)
+      }
+    }
+    
+    read()
+  }, [])
+
   return (
-    <View className="flex-1 items-center justify-center bg-white ">
-      <Text className="text-xl font-bold text-blue-500">
+    <View className="flex-1 items-center justify-center text-red">
+      <Text className="text-xl font-poppinsSemiBold text-text">
         Landing
       </Text>
+      <Text className="text-lg mt-4 text-muted">Things: {things.length}</Text>
+      {things.map((thing, index) => (
+        <Text key={thing.id || index} className="text-base mt-2 text-text">
+          {thing.content}
+        </Text>
+      ))}
     </View>
   );
 }

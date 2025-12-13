@@ -10,6 +10,7 @@ import {
 } from '@expo-google-fonts/poppins';
 import { Slot } from 'expo-router';
 
+
 export const unstable_settings = {
   anchor: '(tabs)',
 };
