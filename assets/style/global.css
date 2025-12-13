@@ -3,3 +3,46 @@
 @import "tailwindcss/utilities.css";
  
 @import "nativewind/theme";
+
+@theme {
+  /* Dark mode */
+  --default-dark-mode: class;
+
+  /* Font families */
+  --font-family-poppins-light: "Poppins_300Light";
+  --font-family-poppins-regular: "Poppins_400Regular";
+  --font-family-poppins-medium: "Poppins_500Medium";
+  --font-family-poppins-semi-bold: "Poppins_600SemiBold";
+  --font-family-poppins-extra-bold: "Poppins_800ExtraBold";
+
+  /* Colors - Foundations */
+  --color-bg: #F6F3EF;
+  --color-bg-dark: #0F1113;
+  --color-surface: #FFFFFF;
+  --color-surface-dark: #15181B;
+  --color-text: #1B1B1B;
+  --color-text-dark: #F2F2F2;
+  --color-muted: #6B6B6B;
+  --color-muted-dark: #B2B2B2;
+  --color-border: #E7E0D9;
+  --color-border-dark: #2A2F33;
+
+  /* Colors - Accent */
+  --color-accent: #C56A52;
+  --color-accent-dark: #D27A63;
+  --color-accent-press: #B65F49;
+  --color-accent-press-dark: #C66F59;
+
+  /* Colors - Buttons & focus */
+  --color-on-accent: #FFFFFF;
+  --color-on-accent-dark: #0F1113;
+  --color-focus: #E1A694;
+  --color-focus-dark: #E7B2A3;
+
+  /* Colors - Soft helpers */
+  --color-soft-chip: #F0E6DF;
+  --color-soft-chip-dark: #1C2024;
+
+  /* Border radius */
+  --radius-ogt: 18px;
+}

@@ -42,7 +42,7 @@ export default function Landing() {
   return (
     <SafeAreaView className="flex-1 bg-bg">
       <View className="flex-1 flex-col items-center justify-center">
-        <Text className="text-xl font-poppinsSemiBold text-text text-blue-400">
+        <Text className="text-xl font-poppinsSemiBold text-text">
           Landing
         </Text>
         <Text className="text-lg mt-4 text-muted">Things: {things.length}</Text>
