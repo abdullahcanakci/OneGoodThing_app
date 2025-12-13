@@ -1,4 +1,4 @@
-import '@/assets/style/globals.css';
+import '@/assets/style/global.css';
 import {
   Poppins_300Light,
   Poppins_400Regular,
