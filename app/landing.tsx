@@ -1,57 +1,39 @@
-import { SafeAreaView } from '@/components/SafeAreaView';
-import database from '@/model/database';
-import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import useHasThingToday from '@/hooks/useHasThingToday';
+import { Link } from 'expo-router';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 export default function Landing() {
-  const [things, setThings] = useState<any[]>([])
-
-  useEffect(() => {
-    // const createThing = async () => {
-    //   try {
-    //     await database.write(async () => {
-    //     const t = await database.get('things').create(thing => {
-    //       thing.content = 'lorem ipsum'
-    //     })
-
-    //     console.log('Created thing:', t)
-    //     })
-        
-    //   } catch (error) {
-    //     console.error('Error creating thing:', error)
-    //   }
-    // }
-    
-    // createThing()
-  }, [])
-
-  useEffect(() => {
-    const read = async () => {
-      try {
-        const x = await database.get('things').query().fetch()
-        setThings(x)
-        console.log('Fetched things:', x)
-      } catch (error) {
-        console.error('Error fetching things:', error)
-      }
-    }
-    
-    read()
-  }, [])
+  const { t } = useTranslation()
+  const hasThingCreatedToday = useHasThingToday();
 
   return (
-    <SafeAreaView className="flex-1 bg-bg">
-      <View className="flex-1 flex-col items-center justify-center">
-        <Text className="text-xl font-poppinsSemiBold text-text">
-          Landing
-        </Text>
-        <Text className="text-lg mt-4 text-muted">Things: {things.length}</Text>
-        {things.map((thing, index) => (
-          <Text key={thing.id || index} className="text-base mt-2 text-text">
-            {thing.content}
-          </Text>
-        ))}
+    <View className="flex-1 flex-col itens-start justify-between p-8">
+      <View></View>
+
+      <View className='h-1/3 justify-center'>
+      {
+        hasThingCreatedToday ?
+          <Text className='text-3xl text-text'>{t('landing.already_created')}</Text>
+        :
+        <>
+          <Text className='text-3xl text-text'>{t('landing.today')}</Text>
+          <Text className='text-2xl text-muted'>{t('landing.cta')}</Text>
+        </>
+      }
+      
+      
       </View>
-    </SafeAreaView>
+      <View className='w-full flex-row justify-end'>
+        <Link href="/write" asChild>
+          <TouchableOpacity >
+            <Text className='text-accent text-xl'>
+              {t('actions.write-it')}
+            </Text>
+          </TouchableOpacity>
+        </Link>
+      </View>
+    </View>
   );
 }

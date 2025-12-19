@@ -4,7 +4,7 @@ import SQLiteAdapter from '@nozbe/watermelondb/adapters/sqlite'
 import migrations from '@/model/migrations'
 import schema from '@/model/schema'
 import Thing from '@/model/thing'
-// import Post from './model/Post' // ⬅️ You'll import your Models here
+import Flag from '@/model/flag'
 
 // Use SQLite adapter with expo-sqlite for iOS compatibility
 const adapter = new SQLiteAdapter({
@@ -21,7 +21,8 @@ const adapter = new SQLiteAdapter({
 const database = new Database({
   adapter,
   modelClasses: [
-    Thing
+    Thing,
+    Flag
   ],
 })
 

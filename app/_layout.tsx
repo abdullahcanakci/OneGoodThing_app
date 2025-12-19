@@ -1,4 +1,7 @@
 import '@/assets/style/global.css';
+import { SafeAreaView } from '@/components/SafeAreaView';
+import '@/i18n';
+import { useFlagStore } from '@/stores/flagStore';
 import {
   Poppins_300Light,
   Poppins_400Regular,
@@ -25,7 +28,15 @@ export default function RootLayout() {
         Poppins_900Black
     });
 
+    const {loading} = useFlagStore()
+
   return (
-    <Slot />
+    <SafeAreaView className="flex-1 bg-bg">
+
+        {
+          fontsLoaded && !loading &&
+          <Slot />
+        }
+    </SafeAreaView>
   );
 }

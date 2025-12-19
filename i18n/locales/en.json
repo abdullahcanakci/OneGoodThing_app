@@ -1,0 +1,45 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "loading": "Loading...",
+    "error": "Something went wrong"
+  },
+  "navigation": {
+    "home": "Home",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "app": {
+    "title": "One Good Thing",
+    "welcome": "Welcome to One Good Thing"
+  },
+
+  "onboarding": {
+    "line1": "Once a day,",
+    "line2": "write one good thing",
+    "line3": "A sentence is enough",
+    "line4": "No pressure."
+  },
+
+  "landing": {
+    "today": "Today",
+    "cta": "What's one good thing",
+    "already_created": "You already wrote today."
+  },
+  "actions": {
+    "write-it": "Write it",
+    "done": "Done"
+  },
+  "write": {
+    "title": "One good thing from today...",
+    "placeholder": "A sentence is enough."
+  },
+  "close": {
+    "noted": "Noted",
+    "enough": "That was enough for today."
+  }
+}
