@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import thing_service from '@/services/thing_service'
+import { useThingStore } from '@/stores/thingStore'
+import { isToday } from 'date-fns'
 
 function useHasThingToday() {
   const [state, setState] = useState(false)
+  const { things } = useThingStore()
 
   useEffect(() => {
-    thing_service.hasThingCreatedToday().then(data => {
-      setState(data)
-    }).catch(() => {
-      setState(false)
-    })
-  }, [])
+    setState(!!things.find((thing) => {
+      return isToday(thing.createdAt)
+    }))
+  }, [things])
 
   return state
 }

@@ -6,27 +6,14 @@ import Animated, {
   withSpring, 
   withDelay 
 } from 'react-native-reanimated';
-import thing_service from '@/services/thing_service';
+import useStreak from '@/hooks/useStreak';
 
 interface DotClusterProps {
   visible?: boolean;
 }
 
 export default function DotCluster({ visible = true }: DotClusterProps) {
-  const [streak, setStreak] = useState(0);
-  
-  useEffect(() => {
-    loadStreak();
-  }, []);
-
-  const loadStreak = async () => {
-    try {
-      const currentStreak = await thing_service.getCurrentStreak();
-      setStreak(30);
-    } catch (error) {
-      console.error('Failed to load streak:', error);
-    }
-  };
+  const streak = useStreak()
 
   // Don't render if no streak or not visible
   if (streak === 0 || !visible) {
