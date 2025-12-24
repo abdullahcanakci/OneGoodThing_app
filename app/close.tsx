@@ -1,13 +1,19 @@
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
 
+export default function CloseScreen() {
+  const { t } = useTranslation()
+  const router = useRouter()
 
-export default function HomeScreen() {
-  const {t} = useTranslation()
+  const handleClose = () => {
+    // Primary: Close (returns to Landing)
+    router.replace('/landing')
+  }
 
   return (
-    <View className="flex-1 flex-col itens-start justify-between p-8">
+    <View className="flex-1 flex-col items-start justify-between p-8">
       <View></View>
 
       <View className='h-1/3 justify-center '>
@@ -19,9 +25,9 @@ export default function HomeScreen() {
         </Animated.View>
       </View>
       <View className='w-full flex-row justify-end'>
-        <TouchableOpacity >
+        <TouchableOpacity onPress={handleClose}>
           <Text className='text-accent text-xl'>
-            {t('actions.done')}
+            {t('actions.close')}
           </Text>
         </TouchableOpacity>
       </View>

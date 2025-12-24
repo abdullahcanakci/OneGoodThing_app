@@ -2,16 +2,13 @@ import { useEffect, useState } from 'react'
 import thing_service from '@/services/thing_service'
 
 function useHasThingToday() {
-  const [state, setState] = useState<{
-    loading: boolean
-    data: boolean | null
-  }>({ loading: true, data: null })
+  const [state, setState] = useState(false)
 
   useEffect(() => {
     thing_service.hasThingCreatedToday().then(data => {
-      setState({ loading: false, data })
+      setState(data)
     }).catch(() => {
-      setState({ loading: false, data: null })
+      setState(false)
     })
   }, [])
 

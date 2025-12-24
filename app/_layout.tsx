@@ -31,12 +31,11 @@ export default function RootLayout() {
     const {loading} = useFlagStore()
 
   return (
-    <SafeAreaView className="flex-1 bg-bg">
-
+      <SafeAreaView className="flex-1 bg-bg">
         {
           fontsLoaded && !loading &&
           <Slot />
         }
-    </SafeAreaView>
+      </SafeAreaView>
   );
 }

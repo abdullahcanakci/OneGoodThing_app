@@ -15,24 +15,30 @@
   --font-family-poppins-semi-bold: "Poppins_600SemiBold";
   --font-family-poppins-extra-bold: "Poppins_800ExtraBold";
 
-  /* Colors - Foundations */
-  --color-bg: #F6F3EF;
+  /* Colors - Foundations (Design Spec) */
+  --color-bg: #F6F5F2;
+  --color-bg-secondary: #EFEDE8;
   --color-bg-dark: #0F1113;
   --color-surface: #FFFFFF;
   --color-surface-dark: #15181B;
-  --color-text: #1B1B1B;
+  --color-text: #1C1C1C;
   --color-text-dark: #F2F2F2;
-  --color-muted: #6B6B6B;
+  --color-text-secondary: rgba(28,28,28,0.6);
+  --color-text-hint: rgba(28,28,28,0.4);
+  --color-muted: rgba(28,28,28,0.6);
   --color-muted-dark: #B2B2B2;
   --color-border: #E7E0D9;
   --color-border-dark: #2A2F33;
-  --color-bg-input: #e3dace;
+  --color-bg-input: #F1EFEA;
+  --color-bg-input-focus: #EEEAE3;
 
-  /* Colors - Accent */
-  --color-accent: #C56A52;
-  --color-accent-dark: #D27A63;
-  --color-accent-press: #B65F49;
-  --color-accent-press-dark: #C66F59;
+  /* Colors - Accent (Warm Clay) */
+  --color-accent: #C1A58A;
+  --color-accent-dark: #C1A58A;
+  --color-accent-subtle: rgba(193,165,138,0.4);
+  --color-accent-faint: rgba(193,165,138,0.2);
+  --color-accent-press: #B59478;
+  --color-accent-press-dark: #B59478;
 
   /* Colors - Buttons & focus */
   --color-on-accent: #FFFFFF;
@@ -45,5 +51,5 @@
   --color-soft-chip-dark: #1C2024;
 
   /* Border radius */
-  --radius-ogt: 18px;
+  --radius-ogt: 12px;
 }
