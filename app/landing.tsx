@@ -51,13 +51,7 @@ export default function Landing() {
         )}
 
         <View className='flex-row space-x-4'>
-          {hasThingCreatedToday ? (
-            <TouchableOpacity onPress={handleClose}>
-              <Text className='text-accent text-xl'>
-                {t('actions.close')}
-              </Text>
-            </TouchableOpacity>
-          ) : (
+          {!hasThingCreatedToday && (
             <Link href="/write" asChild>
               <TouchableOpacity>
                 <Text className='text-accent text-xl'>
