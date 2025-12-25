@@ -6,6 +6,16 @@ import { endOfDay, startOfDay, differenceInDays, subDays } from 'date-fns'
 class ThingService {
   async createThing(content: string): Promise<Thing> {
     return await database.write(async () => {
+      const existingThing = await this.getTodaysThing()
+
+      if (existingThing) {
+        await existingThing.update(thing => {
+          thing.content = content
+        })
+        return existingThing
+      }
+
+      // Create new thing
       return await database.get<Thing>('things').create(thing => {
         thing.content = content
         thing.createdAt = Date.now()

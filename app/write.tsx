@@ -4,27 +4,20 @@ import { useRouter } from 'expo-router';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Text, TextInput, TextInputContentSizeChangeEvent, TouchableOpacity, View } from 'react-native';
-import useHasThingToday from '@/hooks/useHasThingToday';
+import useTodaysThing from '@/hooks/useHasThingToday';
 import useCreateThing from '@/hooks/useCreateThing';
 import usePaywall from '@/hooks/usePaywall';
 
 export default function WriteScreen() {
   const { t } = useTranslation()
-  const [text, setText] = useState('')
+  const todaysThing = useTodaysThing()
+  const [text, setText] = useState(todaysThing?.content ?? '')
   const [rerenderKey, setRerenderKey] = useState(1);
-
-  const [height, setHeight] = useState(40);
-
+  const [height, setHeight] = useState(48);
   const router = useRouter()
-  const hasThingCreatedToday = useHasThingToday();
   const { saveThing } = useCreateThing()
   const { showPaywall } = usePaywall()
 
-  useEffect(() => {
-    if (hasThingCreatedToday) {
-      router.replace('/landing');
-    }
-  }, [hasThingCreatedToday, router]);
 
   const handleTextChange = (newText: string) => {
     setRerenderKey(rerenderKey + 1)
@@ -63,7 +56,7 @@ export default function WriteScreen() {
   return (
     <KeyboardAvoidingView className='flex-1' behavior='padding' >
       <View className="flex-1 w-full flex-col items-start justify-end p-8">
-        <Text className='text-3xl text-text mb-4'>{t('write.title')}</Text>
+        <Text className='text-2xl text-text mb-4'>{t('write.title')}</Text>
         <TextInput
           value={text}
           key={rerenderKey}
@@ -73,7 +66,7 @@ export default function WriteScreen() {
           enablesReturnKeyAutomatically={false}
           inputMode='text'
           textAlignVertical='top'
-          className='bg-bg-input text-lg p-4 rounded-ogt w-full max-h-2/3'
+          className='bg-bg-input text-lg px-4 rounded-ogt w-full max-h-2/3'
           placeholder={t('write.placeholder')}
           placeholderTextColor="rgba(28,28,28,0.4)"
           onChangeText={handleTextChange}
@@ -82,7 +75,7 @@ export default function WriteScreen() {
         />
 
         <View className='w-full flex-row justify-end mt-4'>
-          <TouchableOpacity onPress={onDone} >
+          <TouchableOpacity onPress={onDone}>
             <Text className='text-accent text-xl'>
               {t('actions.done')}
             </Text>

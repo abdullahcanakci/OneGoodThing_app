@@ -32,6 +32,7 @@
   },
   "actions": {
     "write-it": "Write it",
+    "write-anyway": "Write anyway",
     "done": "Done",
     "close": "Close",
     "skip": "Or skip for today",
@@ -42,6 +43,7 @@
     "placeholder": "A sentence is enough.",
     "chars_remaining": "characters remaining"
   },
+  "noted": "Noted",
   "close": {
     "noted": "Noted",
     "enough": "That was enough for today."
@@ -55,8 +57,7 @@
     "headline": "These are starting to add up.",
     "body_line1": "Right now, they live on this device.",
     "body_line2": "",
-    "body_line3": "If you want them backed up",
-    "body_line4": "and safe across devices,\nyou can enable that anytime.",
+    "body_line3": "If you want them backed up\nand safe across devices,\nyou can enable that anytime.",
     "primary_action": "Keep them forever — €4.99 / year",
     "secondary_action": "Not now",
     "purchase_success_title": "Backup Enabled",

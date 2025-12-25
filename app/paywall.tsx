@@ -11,8 +11,6 @@ export default function PaywallScreen() {
 
   const handlePurchase = async () => {
     try {
-      // TODO: Implement IAP logic
-      // For now, show placeholder alert
       Alert.alert(
         t('paywall.purchase_success_title'),
         t('paywall.purchase_success'),
@@ -25,7 +23,6 @@ export default function PaywallScreen() {
       );
     } catch (error) {
       console.error('Purchase failed:', error);
-      // Handle purchase failure silently as per README
       router.replace('/landing');
     }
   };
@@ -41,23 +38,20 @@ export default function PaywallScreen() {
 
       <View className='h-1/2 justify-center'>
         <Animated.View entering={FadeInDown.delay(100).easing(Easing.ease)}>
-          <Text className='text-3xl text-text mb-6'>
+          <Text className='text-2xl text-text mb-6'>
             {t('paywall.headline')}
           </Text>
         </Animated.View>
         
         <Animated.View entering={FadeInDown.delay(300).easing(Easing.ease)}>
-          <Text className='text-xl text-muted mb-2'>
+          <Text className='text-lg text-muted mb-2'>
             {t('paywall.body_line1')}
           </Text>
-          <Text className='text-xl text-muted mb-4'>
+          <Text className='text-lg text-muted mb-2'>
             {t('paywall.body_line2')}
           </Text>
-          <Text className='text-xl text-muted mb-2'>
+          <Text className='text-lg text-muted mb-2'>
             {t('paywall.body_line3')}
-          </Text>
-          <Text className='text-xl text-muted'>
-            {t('paywall.body_line4')}
           </Text>
         </Animated.View>
       </View>
@@ -66,9 +60,9 @@ export default function PaywallScreen() {
         <Animated.View entering={FadeInDown.delay(600).easing(Easing.ease)}>
           <TouchableOpacity 
             onPress={handlePurchase}
-            className='bg-accent rounded-ogt p-4 mb-4'
+            className='bg-accent rounded-ogt p-3 mb-2'
           >
-            <Text className='text-white text-center text-xl font-medium'>
+            <Text className='text-white text-center text-lg font-medium'>
               {t('paywall.primary_action')}
             </Text>
           </TouchableOpacity>
