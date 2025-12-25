@@ -5,6 +5,8 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Text, TextInput, TextInputContentSizeChangeEvent, TouchableOpacity, View } from 'react-native';
 import useHasThingToday from '@/hooks/useHasThingToday';
+import useCreateThing from '@/hooks/useCreateThing';
+import usePaywall from '@/hooks/usePaywall';
 
 export default function WriteScreen() {
   const { t } = useTranslation()
@@ -15,6 +17,8 @@ export default function WriteScreen() {
 
   const router = useRouter()
   const hasThingCreatedToday = useHasThingToday();
+  const { saveThing } = useCreateThing()
+  const { showPaywall } = usePaywall()
 
   useEffect(() => {
     if (hasThingCreatedToday) {
@@ -36,34 +40,17 @@ export default function WriteScreen() {
     }
 
     try {
-      await thing_service.createThing(input)
+      await saveThing(input)
 
       await notification_service.requestPermissionAfterSave()
 
-      const shouldShowPaywall = await checkShouldShowPaywall()
-
-      if (shouldShowPaywall) {
+      if (showPaywall) {
         router.replace('/paywall')
       } else {
         router.replace('/close')
       }
     } catch (error) {
       console.error('Failed to save thing:', error)
-    }
-  }
-
-  const checkShouldShowPaywall = async (): Promise<boolean> => {
-    try {
-      const count = await thing_service.getThingCount()
-
-      if (count >= 15) {
-        return true
-      }
-
-      return false
-    } catch (error) {
-      console.error('Failed to check paywall condition:', error)
-      return false
     }
   }
 

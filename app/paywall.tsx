@@ -1,3 +1,4 @@
+import usePaywall from '@/hooks/usePaywall';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View, Alert } from 'react-native';
@@ -6,6 +7,7 @@ import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
 export default function PaywallScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const {setPaywall} = usePaywall()
 
   const handlePurchase = async () => {
     try {
@@ -28,8 +30,8 @@ export default function PaywallScreen() {
     }
   };
 
-  const handleNotNow = () => {
-    // Must be skippable - return to app silently
+  const handleNotNow = async () => {
+    await setPaywall()
     router.replace('/landing');
   };
 

@@ -14,16 +14,18 @@ export default function useStreak() {
 
         let streak = 1
 
+        things.forEach(t => console.log(t.createdAt))
+
         for (let i = 1; i < things.length; i++) {
             const prevThing = things[i - 1]
             const currentThing = things[i]
             
             const daysBetween = differenceInDays(prevThing.createdAt, currentThing.createdAt)
             
-            if (daysBetween === 1) {
-                streak++
+            if (daysBetween > 1) {
+                break                
             } else {
-                break
+                streak++
             }
         }
 

@@ -3,7 +3,8 @@ import Flag from '@/model/flag';
 import { create } from 'zustand';
 
 interface FlagDefinitions {
-  'onboardingCompleted': boolean
+  'onboardingCompleted': boolean,
+  'paywallShown': boolean
 }
 
 type FlagName = keyof FlagDefinitions
@@ -15,6 +16,7 @@ interface FlagStore {
 
 const parsers: { [K in FlagName]: (v: string) => FlagDefinitions[K] } = {
   'onboardingCompleted': (v) => v === 'true',
+  'paywallShown': (v) => v === 'true'
   //   'max_items': (v) => parseInt(v, 10),
   //   'api_url': (v) => v,
   //   'theme': (v) => v as 'light' | 'dark',

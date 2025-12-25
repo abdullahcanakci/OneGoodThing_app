@@ -1,5 +1,6 @@
 import database from '@/model/database';
 import Thing from '@/model/thing';
+import { Q } from '@nozbe/watermelondb';
 import { create } from 'zustand';
 
 
@@ -11,13 +12,10 @@ interface ThingStore {
 export const useThingStore = create<ThingStore>((set) => {
     database
         .get<Thing>('things')
-        .query()
-        .fetch()
-        .then((things) => {
+        .query(Q.sortBy('created_at', 'desc'))
+        .observe()
+        .subscribe((things) => {
             set({things, loading: false})
-        })
-        .catch(() => {
-            set({ loading: false })
         })
 
     return {

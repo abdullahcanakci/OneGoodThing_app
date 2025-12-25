@@ -18,6 +18,7 @@ interface DotClusterProps {
 export default function DotCluster({ visible = true }: DotClusterProps) {
   const streak = useStreak()
 
+  console.log('streak', streak)
   // Don't render if no streak or not visible
   if (streak === 0 || !visible) {
     return null;
