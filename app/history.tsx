@@ -1,44 +1,58 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Text, TouchableOpacity, View } from 'react-native';
-import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { useAnimatedStyle, useSharedValue, runOnJS, withSpring } from 'react-native-reanimated';
-import thing_service from '@/services/thing_service';
+import { FlatList, SectionList, Text, TouchableOpacity, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, runOnJS, withSpring, FadeIn, Easing } from 'react-native-reanimated';
 import Thing from '@/model/thing';
-import { format, isToday, isYesterday, startOfDay } from 'date-fns';
+import { format, isThisYear, isToday, isYesterday, startOfDay } from 'date-fns';
 import { useRouter } from 'expo-router';
+import { useThingStore } from '@/stores/thingStore';
+import SeedHistoricalData from '@/components/SeedHistoricalData';
+import { setFlag, useFlag } from '@/stores/flagStore';
 
 export default function HistoryScreen() {
   const { t } = useTranslation()
   const router = useRouter()
-  const [entries, setEntries] = useState<Thing[]>([])
-  const [showHint, setShowHint] = useState(false)
   const translateY = useSharedValue(0)
+  const thingStore = useThingStore()
+  const hintShown = useFlag('historyHintShown')
+  const [showHint, setShowHint] = useState(!hintShown)
+
+
 
   useEffect(() => {
-    loadEntries()
     checkFirstTimeHistory()
   }, [])
 
-  const loadEntries = async () => {
-    try {
-      const allEntries = await thing_service.getAllThings()
-      setEntries(allEntries)
-    } catch (error) {
-      console.error('Failed to load entries:', error)
-    }
-  }
+  const things = useMemo(() => {
+    const result = new Map<string, Thing[]>()
 
-  const checkFirstTimeHistory = () => {
-    // Show 1-time hint: "These stay here." 
-    // In a real app, this would be stored in settings/flags
-    setShowHint(true)
-    setTimeout(() => setShowHint(false), 3000) // Auto disappear
+    thingStore.things.forEach(thing => {
+      const date = new Date(thing.createdAt)
+      const key = isThisYear(date)
+        ? format(date, 'MMMM')
+        : format(date, 'MMMM, yyyy')
+
+      if (!result.has(key)) {
+        result.set(key, [])
+      }
+
+      result.get(key)!.push(thing)
+    });
+
+    return Array.from(result.entries()).map(([title, data]) => ({ title, data }))
+
+  }, [thingStore.things])
+
+
+  const checkFirstTimeHistory = async () => {
+    if (!hintShown) {
+      await setFlag('historyHintShown', true)
+    }
   }
 
   const formatEntryDate = (timestamp: number) => {
     const date = new Date(timestamp)
-    
+
     if (isToday(date)) {
       return t('history.today')
     } else if (isYesterday(date)) {
@@ -54,27 +68,10 @@ export default function HistoryScreen() {
   }
 
   const dismissHistory = () => {
+
     router.back()
   }
 
-  const panGesture = Gesture.Pan()
-    .onStart(() => {
-      translateY.value = 0
-    })
-    .onUpdate((event) => {
-      if (event.translationY > 0) {
-        translateY.value = event.translationY
-      }
-    })
-    .onEnd((event) => {
-      if (event.translationY > 100) {
-        // Dismiss if pulled down more than 100px
-        runOnJS(dismissHistory)()
-      } else {
-        // Spring back
-        translateY.value = withSpring(0)
-      }
-    })
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -82,49 +79,61 @@ export default function HistoryScreen() {
     }
   })
 
+  const listSeparator = () => {
+    return <View className='h-px bg-border' />
+  }
+
+  const renderSectionTitle = ({ section: { title } }) => {
+    return <Text className='text-lg font-family-poppins-medium text-muted mt-8'>{title}</Text>
+  }
+
+  const renderListFooter = () => {
+    return (thingStore.things.length > 0 &&
+      (
+        <View>
+          <Animated.View entering={FadeIn.duration(500).easing(Easing.sin)}>
+            <Text className='text-muted text-lg font-family-poppins-medium mt-4'>{t('history.beginning')}</Text>
+          </Animated.View>
+        </View>
+      )
+    )
+  }
+
   const renderEntry = ({ item }: { item: Thing }) => (
-    <TouchableOpacity 
-      className='py-4 border-b border-border'
-      // Tapping an item: either opens read-only detail OR no-op (README says either is acceptable)
-      // For now, implementing no-op (simple approach)
-    >
-      <View className='flex-row justify-between items-start'>
-        <Text className='text-base text-muted flex-1 mr-4'>
+    <Animated.View entering={FadeIn.duration(500).easing(Easing.sin)}>
+      <View className='flex-row py-4 justify-start'>
+        <Text className='text-base text-muted w-1/5 shrink-0'>
           {formatEntryDate(item.createdAt)}
         </Text>
-        <Text className='text-base text-text flex-2' numberOfLines={2}>
-          "{item.content}"
+        <Text className='text-base text-text w-f '>
+          {item.content}
         </Text>
       </View>
-    </TouchableOpacity>
+    </Animated.View>
   )
 
   return (
-    <GestureDetector gesture={panGesture}>
-      <Animated.View className='flex-1 bg-bg' style={animatedStyle}>
-        <View className='flex-1 pt-12 px-8'>
-          {/* Header */}
-          <View className='pb-6'>
-            <Text className='text-2xl text-text'>
-              {format(new Date(), 'MMMM')}
-            </Text>
-            {showHint && (
-              <Text className='text-base text-muted mt-2'>
-                {t('history.hint')}
-              </Text>
-            )}
-          </View>
-
-          {/* Entries List */}
-          <FlatList
-            data={entries}
-            keyExtractor={(item) => item.id}
-            renderItem={renderEntry}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 100 }}
-          />
+    <View className='flex-1 justify-between px-8'>
+      {
+        showHint &&
+        <View className='w-full h-1/2 flex  justify-center items-center'>
+          <Text className='text-base text-muted mt-2'>
+            {t('history.hint')}
+          </Text>
         </View>
-      </Animated.View>
-    </GestureDetector>
+      }
+
+      <SectionList
+        sections={things}
+        keyExtractor={(item) => item.id}
+        renderItem={renderEntry}
+        renderSectionHeader={renderSectionTitle}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 100 }}
+        ItemSeparatorComponent={listSeparator}
+        ListFooterComponent={renderListFooter}
+      />
+    </View>
+
   )
 }

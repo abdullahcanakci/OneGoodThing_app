@@ -51,7 +51,8 @@
   "history": {
     "hint": "These stay here.",
     "today": "Today",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "beginning": "It all began here"
   },
   "paywall": {
     "headline": "These are starting to add up.",
