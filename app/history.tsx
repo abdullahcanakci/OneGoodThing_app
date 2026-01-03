@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, SectionList, Text, TouchableOpacity, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, runOnJS, withSpring, FadeIn, Easing } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, FadeIn, Easing } from 'react-native-reanimated';
 import Thing from '@/model/thing';
-import { format, isThisYear, isToday, isYesterday, startOfDay } from 'date-fns';
-import { useRouter } from 'expo-router';
+import { format, isThisYear, isToday, isYesterday } from 'date-fns';
+import { Link, useRouter } from 'expo-router';
 import { useThingStore } from '@/stores/thingStore';
-import SeedHistoricalData from '@/components/SeedHistoricalData';
+import Feather from '@expo/vector-icons/Feather'
+
 import { setFlag, useFlag } from '@/stores/flagStore';
 
 export default function HistoryScreen() {
@@ -114,6 +115,15 @@ export default function HistoryScreen() {
 
   return (
     <View className='flex-1 justify-between px-8'>
+      <View className='flex-row justify-end'>
+        <TouchableOpacity  >
+          <Link href='/settings' >
+            <View className='p-2'>
+              <Feather name='menu' size={18} />
+            </View>
+          </Link>
+        </TouchableOpacity>
+      </View>
       {
         showHint &&
         <View className='w-full h-1/2 flex  justify-center items-center'>

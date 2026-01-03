@@ -153,7 +153,7 @@ export default function DebugPanel() {
     return (
       <TouchableOpacity
         onPress={() => setIsVisible(true)}
-        className="absolute top-12 right-4 bg-red-500 px-3 py-2 rounded-full z-50"
+        className="absolute top-12 left-4 bg-red-500 px-3 py-2 rounded-full z-50"
       >
         <Text className="text-white text-xs font-bold">DEBUG</Text>
       </TouchableOpacity>

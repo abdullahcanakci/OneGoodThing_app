@@ -12,15 +12,12 @@ export default function WriteScreen() {
   const { t } = useTranslation()
   const todaysThing = useTodaysThing()
   const [text, setText] = useState(todaysThing?.content ?? '')
-  const [rerenderKey, setRerenderKey] = useState(1);
-  const [height, setHeight] = useState(48);
   const router = useRouter()
   const { saveThing } = useCreateThing()
   const { showPaywall } = usePaywall()
 
 
   const handleTextChange = (newText: string) => {
-    setRerenderKey(rerenderKey + 1)
 
     setText(newText);
   };
@@ -47,31 +44,23 @@ export default function WriteScreen() {
     }
   }
 
-  const onContentSizeChange = (event: TextInputContentSizeChangeEvent) => {
-    setHeight(Math.max(40, event.nativeEvent.contentSize.height))
-  }
-
-
 
   return (
-    <KeyboardAvoidingView className='flex-1' behavior='padding' >
-      <View className="flex-1 w-full flex-col items-start justify-end p-8">
+    <KeyboardAvoidingView className='flex-1' behavior='padding'>
+      <View className="flex-1 w-full flex-col items-start justify-end p-8 mb-16">
         <Text className='text-2xl text-text mb-4'>{t('write.title')}</Text>
         <TextInput
           value={text}
-          key={rerenderKey}
           autoFocus
           multiline={true}
-          numberOfLines={2}
           enablesReturnKeyAutomatically={false}
           inputMode='text'
           textAlignVertical='top'
-          className='bg-bg-input text-lg px-4 rounded-ogt w-full max-h-2/3'
+          className='bg-bg-input text-lg p-4 rounded-ogt w-full max-h-2/3'
           placeholder={t('write.placeholder')}
           placeholderTextColor="rgba(28,28,28,0.4)"
           onChangeText={handleTextChange}
-          onContentSizeChange={onContentSizeChange}
-          style={{ height }}
+          
         />
 
         <View className='w-full flex-row justify-end mt-4'>

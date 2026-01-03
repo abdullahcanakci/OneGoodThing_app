@@ -11,8 +11,7 @@ import {
   Poppins_900Black,
   useFonts
 } from '@expo-google-fonts/poppins';
-import { Slot, Stack } from 'expo-router';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { Stack } from 'expo-router';
 import DebugPanel from '@/components/DebugPanel';
 
 
@@ -33,15 +32,13 @@ export default function RootLayout() {
   const { loading } = useFlagStore()
 
   return (
-    <GestureHandlerRootView>
-      <SafeAreaView className="flex-1 bg-bg" edges={['top']}>
-        {
-          fontsLoaded && !loading &&
-          <Stack screenOptions={{ headerShown: false }} />
-        }
-        {/* Debug Panel - Remove in production */}
-        {fontsLoaded && !loading && <DebugPanel />}
-      </SafeAreaView>
-    </GestureHandlerRootView>
+    <SafeAreaView className="flex-1 bg-bg" edges={['top']}>
+      {
+        fontsLoaded && !loading &&
+        <Stack screenOptions={{ headerShown: false }} />
+      }
+      {/* Debug Panel - Remove in production */}
+      {fontsLoaded && !loading && <DebugPanel />}
+    </SafeAreaView>
   );
 }
