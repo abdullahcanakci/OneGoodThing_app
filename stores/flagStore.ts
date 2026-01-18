@@ -6,6 +6,7 @@ interface FlagDefinitions {
   'onboardingCompleted': boolean,
   'paywallShown': boolean,
   'historyHintShown': boolean,
+  'syncEnabled': boolean
 }
 
 type FlagName = keyof FlagDefinitions
@@ -18,7 +19,8 @@ interface FlagStore {
 const parsers: { [K in FlagName]: (v: string) => FlagDefinitions[K] } = {
   'onboardingCompleted': (v) => v === 'true',
   'paywallShown': (v) => v === 'true',
-  'historyHintShown': (v) => v === 'true'
+  'historyHintShown': (v) => v === 'true',
+  'syncEnabled': (v) => v === 'true'
   //   'max_items': (v) => parseInt(v, 10),
   //   'api_url': (v) => v,
   //   'theme': (v) => v as 'light' | 'dark',
