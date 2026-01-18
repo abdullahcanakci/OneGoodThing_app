@@ -17,8 +17,7 @@ import {
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const { authenticated, initializeAuth } = useAuthStore();
-  // TODO: connect to subscription store
+  const {authenticated, signInWithApple } = useAuthStore();
   const [hasActiveCare] = useState(true);
   const syncEnabled = useFlag('syncEnabled');
 
@@ -28,10 +27,7 @@ export default function SettingsScreen() {
 
   const handleAppleSignIn = async (): Promise<boolean> => {
     try {
-      const t = await AppleAuthentication.signInAsync();
-
-      await initializeAuth();
-      return true;
+      return await signInWithApple();
     } catch (e: any) {
       // Silent failure per spec (including cancel)
       return false;
@@ -77,7 +73,7 @@ export default function SettingsScreen() {
     }
 
     // Step 3: Enable
-    setSyncEnabled(true);
+    setFlag('syncEnabled', true);
   };
 
   const handleCarePress = () => {
@@ -117,7 +113,7 @@ export default function SettingsScreen() {
           ) : (
             <View className="space-y-1">
               <Text className="text-text text-base">Signed in with Apple</Text>
-              <Text className="text-muted text-sm">You're all set.</Text>
+              <Text className="text-muted text-sm">You&apos;re all set.</Text>
             </View>
           )}
         </View>

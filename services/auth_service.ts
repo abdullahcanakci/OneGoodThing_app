@@ -1,131 +1,85 @@
-import * as SecureStore from 'expo-secure-store'
-import type { z } from 'zod'
-import type {
-  AnonymousLoginResponseSchema,
-  RefreshTokenRequestSchema,
-  RefreshTokenResponseSchema
-} from './types'
-
-type AnonymousLoginResponse = z.infer<typeof AnonymousLoginResponseSchema>
-type RefreshTokenRequest = z.infer<typeof RefreshTokenRequestSchema>
-type RefreshTokenResponse = z.infer<typeof RefreshTokenResponseSchema>
-
-const API_BASE_URL = 'http://localhost:3000' // TODO: Make this configurable
-
-const SECURE_STORE_KEYS = {
-  ACCESS_TOKEN: 'accessToken',
-  REFRESH_TOKEN: 'refreshToken'
-} as const
+import * as AppleAuthentication from 'expo-apple-authentication'
+import authClient from './auth_client'
 
 class AuthService {
-  async getStoredTokens() {
+  async getSession() {
     try {
-      const [accessToken, refreshToken] = await Promise.all([
-        SecureStore.getItemAsync(SECURE_STORE_KEYS.ACCESS_TOKEN),
-        SecureStore.getItemAsync(SECURE_STORE_KEYS.REFRESH_TOKEN)
-      ])
-      return { accessToken, refreshToken }
+      const session = await authClient.getSession()
+      return session.data
     } catch (error) {
-      console.error('Error getting stored tokens:', error)
-      return { accessToken: null, refreshToken: null }
+      console.error('Error getting session:', error)
+      return null
     }
   }
 
-  async storeTokens(accessToken: string, refreshToken: string) {
+  async clearSession() {
     try {
-      await Promise.all([
-        SecureStore.setItemAsync(SECURE_STORE_KEYS.ACCESS_TOKEN, accessToken),
-        SecureStore.setItemAsync(SECURE_STORE_KEYS.REFRESH_TOKEN, refreshToken)
-      ])
+      await authClient.signOut()
     } catch (error) {
-      console.error('Error storing tokens:', error)
-      throw error
+      console.error('Error clearing session:', error)
     }
   }
 
-  async clearTokens() {
+  async anonymousLogin() {
     try {
-      await Promise.all([
-        SecureStore.deleteItemAsync(SECURE_STORE_KEYS.ACCESS_TOKEN),
-        SecureStore.deleteItemAsync(SECURE_STORE_KEYS.REFRESH_TOKEN)
-      ])
-    } catch (error) {
-      console.error('Error clearing tokens:', error)
-    }
-  }
-
-  async anonymousLogin(): Promise<AnonymousLoginResponse> {
-    try {
-      const response = await fetch(`${API_BASE_URL}/auth/anonymous`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({})
-      })
-
-      if (!response.ok) {
-        throw new Error(`Anonymous login failed: ${response.status} ${response.statusText}`)
-      }
-
-      const data: AnonymousLoginResponse = await response.json()
-      await this.storeTokens(data.accessToken, data.refreshToken)
-      return data
+      const result = await authClient.signIn.anonymous()
+      return result
     } catch (error) {
       console.error('Anonymous login error:', error)
       throw error
     }
   }
 
-  async refreshTokens(refreshToken: string): Promise<RefreshTokenResponse> {
+  async appleSignIn(identityToken: string) {
     try {
-      const payload: RefreshTokenRequest = { refreshToken }
-      
-      const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      })
-
-      if (!response.ok) {
-        throw new Error(`Token refresh failed: ${response.status} ${response.statusText}`)
-      }
-
-      const data: RefreshTokenResponse = await response.json()
-      await this.storeTokens(data.accessToken, data.refreshToken)
-      return data
+      const result = await authClient.signIn.social({
+        provider: 'apple',
+        idToken: {
+          token: identityToken,
+        }
+    })
+    console.log({result})
+      return result
     } catch (error) {
-      console.error('Token refresh error:', error)
+      console.error('Apple sign-in error:', error)
       throw error
     }
   }
 
-  async authenticateUser(): Promise<{ accessToken: string; refreshToken: string; user?: any }> {
+  async authenticateUser() {
     try {
-      const { refreshToken } = await this.getStoredTokens()
-
-      if (refreshToken) {
-        try {
-          const refreshResponse = await this.refreshTokens(refreshToken)
-          return {
-            accessToken: refreshResponse.accessToken,
-            refreshToken: refreshResponse.refreshToken
-          }
-        } catch (refreshError) {
-          console.log('Token refresh failed, attempting anonymous login')
-        }
+      const session = await this.getSession()
+      
+      if (session?.user) {
+        return session
       }
 
       const loginResponse = await this.anonymousLogin()
-      return {
-        accessToken: loginResponse.accessToken,
-        refreshToken: loginResponse.refreshToken,
-        user: loginResponse.user
-      }
+      return loginResponse.data
     } catch (error) {
       console.error('Authentication failed:', error)
+      throw error
+    }
+  }
+
+  async handleAppleSignIn() {
+    try {
+      const credential = await AppleAuthentication.signInAsync({
+        requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
+      })
+      if (credential.identityToken) {
+        const result = await this.appleSignIn(
+          credential.identityToken
+        )
+        return result.data
+      }
+
+      throw new Error('No identity token received')
+    } catch (error) {
+      console.error('Apple authentication failed:', error)
       throw error
     }
   }
