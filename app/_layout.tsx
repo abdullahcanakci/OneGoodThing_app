@@ -2,6 +2,7 @@ import '@/assets/style/global.css';
 import { SafeAreaView } from '@/components/SafeAreaView';
 import '@/i18n';
 import { useFlagStore } from '@/stores/flagStore';
+import { useAuthStore } from '@/stores/authStore';
 import {
   Poppins_300Light,
   Poppins_400Regular,
@@ -13,6 +14,7 @@ import {
 } from '@expo-google-fonts/poppins';
 import { Stack } from 'expo-router';
 import DebugPanel from '@/components/DebugPanel';
+import { useEffect } from 'react';
 
 
 export const unstable_settings = {
@@ -30,6 +32,11 @@ export default function RootLayout() {
   });
 
   const { loading } = useFlagStore()
+  const { initializeAuth } = useAuthStore()
+
+  useEffect(() => {
+    initializeAuth()
+  }, [])
 
   return (
     <SafeAreaView className="flex-1 bg-bg" edges={['top']}>
