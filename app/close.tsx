@@ -10,7 +10,6 @@ export default function CloseScreen() {
   const router = useRouter()
 
   const handleClose = () => {
-    // Primary: Close (returns to Landing)
     router.replace('/landing')
   }
 

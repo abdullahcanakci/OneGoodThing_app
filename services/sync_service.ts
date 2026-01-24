@@ -1,3 +1,4 @@
+import getApiUrl from '@/lib/getApiUrl';
 import database from '@/model/database';
 import { synchronize } from '@nozbe/watermelondb/sync';
 import authClient from './auth_client';
@@ -5,17 +6,17 @@ import authClient from './auth_client';
 export default async function syncDatabase() {
   const cookies = authClient.getCookie()
   const headers = {
-    "Cookie": cookies, 
+    "Cookie": cookies,
     "Content-Type": "application/json"
   };
-console.log(cookies)
+
   await synchronize({
     database,
     pullChanges: async ({ lastPulledAt, schemaVersion, migration }) => {
       const urlParams = `last_pulled_at=${lastPulledAt}&schema_version=${schemaVersion}&migration=${encodeURIComponent(
         JSON.stringify(migration),
       )}`
-      const response = await fetch(`http://192.168.1.235:3000/sync/pull?${urlParams}`, {
+      const response = await fetch(getApiUrl(`sync/pull?${urlParams}`), {
         headers,
         credentials: "omit"
       })
@@ -28,9 +29,9 @@ console.log(cookies)
     },
     pushChanges: async ({ changes, lastPulledAt }) => {
       console.log(JSON.stringify(changes))
-      const response = await fetch(`http://192.168.1.235:3000/sync/push?last_pulled_at=${lastPulledAt}`, {
+      const response = await fetch(getApiUrl(`sync/push?last_pulled_at=${lastPulledAt}`), {
         method: 'POST',
-        body: JSON.stringify({changes, lastPulledAt}),
+        body: JSON.stringify({ changes, lastPulledAt }),
         headers,
         credentials: "omit"
       })
