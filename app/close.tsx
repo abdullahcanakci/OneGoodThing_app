@@ -1,4 +1,6 @@
+import syncDatabase from '@/services/sync_service';
 import { useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View } from 'react-native';
 import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
@@ -11,6 +13,10 @@ export default function CloseScreen() {
     // Primary: Close (returns to Landing)
     router.replace('/landing')
   }
+
+  useEffect(() => {
+    syncDatabase()
+  }, [])
 
   return (
     <View className="flex-1 flex-col items-start justify-between p-8">

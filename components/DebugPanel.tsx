@@ -6,12 +6,14 @@ import Thing from '@/model/thing';
 import Flag from '@/model/flag';
 import { setFlag, useFlagStore } from '@/stores/flagStore';
 import { useThingStore } from '@/stores/thingStore';
+import { useAuthStore } from '@/stores/authStore';
 
 export default function DebugPanel() {
   const [isVisible, setIsVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const flagStore = useFlagStore();
   const thingStore = useThingStore();
+  const authStore = useAuthStore();
 
   const clearAllData = async () => {
     Alert.alert(
@@ -149,6 +151,32 @@ export default function DebugPanel() {
     }
   };
 
+  const signOut = async () => {
+    Alert.alert(
+      'Sign Out',
+      'Are you sure you want to sign out?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Sign Out',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              setIsLoading(true);
+              await authStore.logout();
+              Alert.alert('Success', 'Successfully signed out!');
+            } catch (error) {
+              console.error('Error signing out:', error);
+              Alert.alert('Error', 'Failed to sign out');
+            } finally {
+              setIsLoading(false);
+            }
+          }
+        }
+      ]
+    );
+  };
+
   if (!isVisible) {
     return (
       <TouchableOpacity
@@ -182,6 +210,7 @@ export default function DebugPanel() {
             <Text className="text-sm">• Paywall shown: {flagStore.flags.paywallShown ? 'Yes' : 'No'}</Text>
             <Text className="text-sm">• History hint shown: {flagStore.flags.historyHintShown ? 'Yes' : 'No'}</Text>
             <Text className="text-sm">• Flags loading: {flagStore.loading ? 'Yes' : 'No'}</Text>
+            <Text className="text-sm">• Auth: {authStore.authenticated ? `Signed in (${authStore.user?.email || 'No email'})` : authStore.isAnonymous ? 'Anonymous' : 'Not signed in'}</Text>
           </View>
 
           {/* Data Management */}
@@ -276,6 +305,27 @@ export default function DebugPanel() {
                 </TouchableOpacity>
               </View>
             </View>
+          </View>
+
+          {/* Auth Management */}
+          <View className="mb-6">
+            <Text className="font-semibold mb-3">Auth Management:</Text>
+            
+            <TouchableOpacity
+              onPress={signOut}
+              disabled={isLoading || !authStore.authenticated}
+              className={`p-3 rounded ${!authStore.authenticated ? 'bg-gray-300' : 'bg-red-500'}`}
+            >
+              <Text className={`text-center font-medium ${!authStore.authenticated ? 'text-gray-500' : 'text-white'}`}>
+                {isLoading ? 'Signing out...' : 'Sign Out'}
+              </Text>
+            </TouchableOpacity>
+            
+            {!authStore.authenticated && (
+              <Text className="text-xs text-gray-500 mt-2 text-center">
+                Not currently signed in
+              </Text>
+            )}
           </View>
 
           {/* Warning */}

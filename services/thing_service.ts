@@ -1,7 +1,7 @@
 import database from '@/model/database'
 import Thing from '@/model/thing'
 import { Q } from '@nozbe/watermelondb'
-import { endOfDay, startOfDay, differenceInDays, subDays } from 'date-fns'
+import { differenceInDays, endOfDay, startOfDay, subDays } from 'date-fns'
 
 class ThingService {
   async createThing(content: string): Promise<Thing> {
@@ -11,14 +11,15 @@ class ThingService {
       if (existingThing) {
         await existingThing.update(thing => {
           thing.content = content
+          thing.updatedAt = Date.now()
         })
         return existingThing
       }
 
-      // Create new thing
       return await database.get<Thing>('things').create(thing => {
         thing.content = content
         thing.createdAt = Date.now()
+        thing.updatedAt = Date.now()
       })
     })
   }

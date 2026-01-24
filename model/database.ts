@@ -1,10 +1,15 @@
 import { Database } from '@nozbe/watermelondb'
 import SQLiteAdapter from '@nozbe/watermelondb/adapters/sqlite'
 
+import Flag from '@/model/flag'
 import migrations from '@/model/migrations'
 import schema from '@/model/schema'
 import Thing from '@/model/thing'
-import Flag from '@/model/flag'
+import { setGenerator } from '@nozbe/watermelondb/utils/common/randomId'
+import uuid from 'react-native-uuid'
+
+
+setGenerator(() => uuid.v4())
 
 // Use SQLite adapter with expo-sqlite for iOS compatibility
 const adapter = new SQLiteAdapter({

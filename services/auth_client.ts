@@ -16,10 +16,9 @@ export const authClient = createAuthClient({
   baseURL: API_BASE_URL,
   plugins: [
     expoClient({
-      storage: SecureStore
+      storage: SecureStore,
     }),
     anonymousClient()
-  ]
+  ],
 })
-
 export default authClient

@@ -1,20 +1,23 @@
 import { appSchema, tableSchema } from '@nozbe/watermelondb'
 
 export default appSchema({
-  version: 3,
+  version: 4,
   tables: [
     tableSchema({
       name: 'things',
       columns: [
         { name: 'content', type: 'string' },
-        { name: 'created_at', type: 'number' }
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' }
       ]
     }),
     tableSchema({
       name: 'flags',
       columns: [
         { name: 'name', type: 'string' },
-        { name: 'value', type: 'string' }
+        { name: 'value', type: 'string' },
+        { name: 'created_at', type: 'number' },
+        { name: 'updated_at', type: 'number' }
       ]
     })
   ]

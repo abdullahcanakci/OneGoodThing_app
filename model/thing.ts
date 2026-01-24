@@ -6,6 +6,7 @@ export default class Thing extends Model {
 
     @text('content') content!: string
     @date('created_at') createdAt!: number
+    @date('updated_at') updatedAt!: number
 
     @writer async updateContent(content: string) {
         await this.update(thing => {

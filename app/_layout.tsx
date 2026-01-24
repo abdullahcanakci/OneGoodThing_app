@@ -1,8 +1,9 @@
 import '@/assets/style/global.css';
+import DebugPanel from '@/components/DebugPanel';
 import { SafeAreaView } from '@/components/SafeAreaView';
 import '@/i18n';
-import { useFlagStore } from '@/stores/flagStore';
 import { useAuthStore } from '@/stores/authStore';
+import { useFlagStore } from '@/stores/flagStore';
 import {
   Poppins_300Light,
   Poppins_400Regular,
@@ -13,7 +14,6 @@ import {
   useFonts
 } from '@expo-google-fonts/poppins';
 import { Stack } from 'expo-router';
-import DebugPanel from '@/components/DebugPanel';
 import { useEffect } from 'react';
 
 

@@ -1,4 +1,4 @@
-import { createTable, schemaMigrations } from '@nozbe/watermelondb/Schema/migrations'
+import { addColumns, createTable, schemaMigrations } from '@nozbe/watermelondb/Schema/migrations'
 
 export default schemaMigrations({
   migrations: [
@@ -22,6 +22,24 @@ export default schemaMigrations({
           columns: [
             {name: 'name', type: 'string'},
             {name: 'value', type: 'string'}
+          ]
+        }),
+      ]
+    },
+    {
+      toVersion: 4,
+      steps: [
+        addColumns({
+          table: 'flags',
+          columns: [
+            {name: 'created_at', type: 'number'},
+            {name: 'updated_at', type: 'number'}
+          ]
+        }),
+        addColumns({
+          table: 'things',
+          columns: [
+            {name: 'updated_at', type: 'number'}
           ]
         }),
       ]

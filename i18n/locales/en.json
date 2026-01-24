@@ -63,5 +63,41 @@
     "secondary_action": "Not now",
     "purchase_success_title": "Backup Enabled",
     "purchase_success": "I'll keep this safe for you."
+  },
+  "settings": {
+    "sections": {
+      "account": "Account",
+      "your_data": "Your Data",
+      "subscription": "Subscription",
+      "about": "About"
+    },
+    "account": {
+      "signed_in_with_apple": "Signed in with Apple",
+      "youre_all_set": "You're all set."
+    },
+    "sync": {
+      "title": "Sync across devices",
+      "status_off_available_with_care": "Off • Available with Care",
+      "status_on": "On",
+      "status_off": "Off",
+      "learn": "Learn",
+      "modal_title": "Sync your entries",
+      "modal_description": "Keep your good things safe and available on all your devices.",
+      "modal_care_note": "This is part of Care.",
+      "not_now": "Not now",
+      "continue": "Continue"
+    },
+    "care": {
+      "title": "Care",
+      "description": "Gentle backup for your entries",
+      "status_active": "Active",
+      "status_not_active": "Not active"
+    },
+    "about": {
+      "privacy_policy": "Privacy Policy",
+      "terms_of_use": "Terms of Use",
+      "say_hello": "Say hello"
+    },
+    "version": "Version"
   }
 }

@@ -1,12 +1,12 @@
+import DotCluster from '@/components/DotCluster';
+import useCreateThing from '@/hooks/useCreateThing';
 import useTodaysThing from '@/hooks/useHasThingToday';
+import { useThingStore } from '@/stores/thingStore';
 import { Link, useRouter } from 'expo-router';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View } from 'react-native';
-import DotCluster from '@/components/DotCluster';
 import Animated, { Easing, FadeIn } from 'react-native-reanimated';
-import useCreateThing from '@/hooks/useCreateThing';
-import { useThingStore } from '@/stores/thingStore';
 
 
 export default function Landing() {
@@ -15,7 +15,6 @@ export default function Landing() {
   const todaysThing = useTodaysThing()
   const router = useRouter();
   const { saveThing } = useCreateThing()
-
 
   const handleSkip = async () => {
     await saveThing('')
