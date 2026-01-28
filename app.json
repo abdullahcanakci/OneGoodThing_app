@@ -14,7 +14,8 @@
       "usesAppleSignIn": true,
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
-      }
+      },
+      "appleTeamId": "S8RY5D732L"
     },
     "android": {
       "adaptiveIcon": {

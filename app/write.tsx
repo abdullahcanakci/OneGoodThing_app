@@ -1,12 +1,10 @@
-import thing_service from '@/services/thing_service';
-import notification_service from '@/services/notification_service';
-import { useRouter } from 'expo-router';
-import { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Text, TextInput, TextInputContentSizeChangeEvent, TouchableOpacity, View } from 'react-native';
-import useTodaysThing from '@/hooks/useHasThingToday';
 import useCreateThing from '@/hooks/useCreateThing';
+import useTodaysThing from '@/hooks/useHasThingToday';
 import usePaywall from '@/hooks/usePaywall';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { KeyboardAvoidingView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function WriteScreen() {
   const { t } = useTranslation()
@@ -32,7 +30,6 @@ export default function WriteScreen() {
     try {
       await saveThing(input)
 
-      await notification_service.requestPermissionAfterSave()
 
       if (showPaywall) {
         router.replace('/paywall')
@@ -60,7 +57,6 @@ export default function WriteScreen() {
           placeholder={t('write.placeholder')}
           placeholderTextColor="rgba(28,28,28,0.4)"
           onChangeText={handleTextChange}
-          
         />
 
         <View className='w-full flex-row justify-end mt-4'>

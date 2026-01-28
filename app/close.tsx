@@ -1,4 +1,5 @@
 import syncDatabase from '@/services/sync_service';
+import { useProductStore } from '@/stores/productStore';
 import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,13 +9,16 @@ import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
 export default function CloseScreen() {
   const { t } = useTranslation()
   const router = useRouter()
+  const { isEnabled } = useProductStore()
 
   const handleClose = () => {
     router.replace('/landing')
   }
 
   useEffect(() => {
-    syncDatabase()
+    if (isEnabled) {
+      syncDatabase()
+    }
   }, [])
 
   return (

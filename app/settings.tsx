@@ -1,13 +1,13 @@
 import { useAuthStore } from '@/stores/authStore';
 import { setFlag, useFlag } from '@/stores/flagStore';
+import { useProductStore } from '@/stores/productStore';
 import * as AppleAuthentication from 'expo-apple-authentication';
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import {
   Linking,
-  Modal,
   Pressable,
   Switch,
   Text,
@@ -17,11 +17,9 @@ import {
 
 export default function SettingsScreen() {
   const router = useRouter();
-  const {authenticated, signInWithApple } = useAuthStore();
-  const [hasActiveCare] = useState(true);
+  const { authenticated, signInWithApple } = useAuthStore();
+  const { isEnabled: hasActiveCare, restore } = useProductStore()
   const syncEnabled = useFlag('syncEnabled');
-
-  const [showSyncModal, setShowSyncModal] = useState(false);
 
   const canUseSync = useMemo(() => authenticated && hasActiveCare, [authenticated, hasActiveCare]);
 
@@ -40,7 +38,8 @@ export default function SettingsScreen() {
 
       return;
     }
-    setShowSyncModal(true);
+    
+    router.push('/paywall')
   };
 
   const requestDisableSync = () => {
@@ -57,33 +56,17 @@ export default function SettingsScreen() {
     else requestEnableSync();
   };
 
-  const handleSyncModalContinue = async () => {
-    setShowSyncModal(false);
-
-    // Step 1: Sign in if needed
-    if (!authenticated) {
-      const ok = await handleAppleSignIn();
-      if (!ok) return; // silent
-    }
-
-    // Step 2: Subscribe if needed
-    if (!hasActiveCare) {
-      router.push('/paywall');
-      return;
-    }
-
-    // Step 3: Enable
-    setFlag('syncEnabled', true);
-  };
-
   const handleCarePress = () => {
     if (hasActiveCare) {
-      // TODO: Open subscription management
-      // e.g. router.push('/manage-subscription') or RevenueCat "manage"
       return;
     }
+
     router.push('/paywall');
   };
+
+  const restorePurchases = async () => {
+    await restore()
+  }
 
   const openPrivacyPolicy = () =>
     WebBrowser.openBrowserAsync('https://onegoodthing.vectrdigital.com/privacy-policy.html');
@@ -98,7 +81,7 @@ export default function SettingsScreen() {
       <View className="flex-1 justify-center gap-4">
         {/* Account */}
         <View className="bg-white rounded-2xl p-4 shadow-sm">
-          <Text className="text-xs uppercase tracking-widest text-muted mb-2 opacity-60">Account</Text>
+          <Text className="text-xs uppercase tracking-widest text-muted mb-2 opacity-60">You</Text>
 
           {!authenticated ? (
             <View className="space-y-3">
@@ -109,11 +92,13 @@ export default function SettingsScreen() {
                 onPress={handleAppleSignIn}
                 style={{ width: '100%', height: 44 }}
               />
+
+              <Text className='text-sm text-muted mt-2'>Only needed for backup & sync</Text>
             </View>
           ) : (
             <View className="space-y-1">
               <Text className="text-text text-base">Signed in with Apple</Text>
-              <Text className="text-muted text-sm">You&apos;re all set.</Text>
+              <Text className="text-muted text-sm">You're all set.</Text>
             </View>
           )}
         </View>
@@ -128,9 +113,9 @@ export default function SettingsScreen() {
                 <Text className="text-text text-base">Sync across devices</Text>
 
                 {!canUseSync ? (
-                  <Text className="text-muted text-sm mt-1">Off • Available with Care</Text>
+                  <Text className="text-muted text-sm mt-1">Off • Optional with Care</Text>
                 ) : (
-                  <Text className="text-muted text-sm mt-1">{syncEnabled ? 'On' : 'Off'}</Text>
+                  <Text className="text-muted text-sm mt-1">{syncEnabled ? 'On · Syncing' : 'Off · Turn on anytime'}</Text>
                 )}
               </View>
 
@@ -161,7 +146,13 @@ export default function SettingsScreen() {
             </View>
           </TouchableOpacity>
 
-          <Text className="text-muted text-sm mt-3">Care: {hasActiveCare ? 'Active' : 'Not active'}</Text>
+          <Text className="text-muted text-sm mt-3">{hasActiveCare ? 'Care is on' : 'Care is currently off'}</Text>
+
+
+
+          <TouchableOpacity onPress={restorePurchases} className='mt-3'>
+            <Text className='text-xs text-muted'>Restore Purchases</Text>
+          </TouchableOpacity>
         </View>
 
         {/* About */}
@@ -178,7 +169,7 @@ export default function SettingsScreen() {
             </TouchableOpacity>
 
             <TouchableOpacity onPress={openEmail}>
-              <Text className="text-accent text-base">Say hello</Text>
+              <Text className="text-accent text-base">Send us a note</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -188,36 +179,6 @@ export default function SettingsScreen() {
         </View>
       </View>
       {/* Footer */}
-
-
-
-      {/* Sync soft-gate modal */}
-      <Modal
-        visible={showSyncModal}
-        animationType="fade"
-        transparent
-        onRequestClose={() => setShowSyncModal(false)}
-      >
-        <View className="flex-1 items-center justify-center px-6 bg-black/40">
-          <View className="w-full bg-white rounded-2xl p-5 shadow-lg">
-            <Text className="text-text text-lg font-medium">Sync your entries</Text>
-            <Text className="text-muted text-sm mt-2">
-              Keep your good things safe and available on all your devices.
-            </Text>
-            <Text className="text-muted text-sm mt-2">This is part of Care.</Text>
-
-            <View className="flex-row justify-end gap-3 mt-5">
-              <TouchableOpacity onPress={() => setShowSyncModal(false)}>
-                <Text className="text-muted text-base">Not now</Text>
-              </TouchableOpacity>
-
-              <TouchableOpacity onPress={handleSyncModalContinue}>
-                <Text className="text-accent text-base font-medium">Continue</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
     </View>
   );
 }

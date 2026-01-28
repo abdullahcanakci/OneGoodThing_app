@@ -1,12 +1,15 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Alert, ScrollView } from 'react-native';
-import { seedHistoricalData } from '@/scripts/seedHistoricalData';
 import database from '@/model/database';
-import Thing from '@/model/thing';
 import Flag from '@/model/flag';
-import { setFlag, useFlagStore } from '@/stores/flagStore';
-import { useThingStore } from '@/stores/thingStore';
+import Thing from '@/model/thing';
+import { seedHistoricalData } from '@/scripts/seedHistoricalData';
+import syncDatabase from '@/services/sync_service';
 import { useAuthStore } from '@/stores/authStore';
+import { setFlag, useFlagStore } from '@/stores/flagStore';
+import { useProductStore } from '@/stores/productStore';
+import { useThingStore } from '@/stores/thingStore';
+import React, { useState } from 'react';
+import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import Purchases from 'react-native-purchases';
 
 export default function DebugPanel() {
   const [isVisible, setIsVisible] = useState(false);
@@ -14,6 +17,11 @@ export default function DebugPanel() {
   const flagStore = useFlagStore();
   const thingStore = useThingStore();
   const authStore = useAuthStore();
+  const productStore = useProductStore();
+
+  const syncData = async () => {
+    await syncDatabase()
+  }
 
   const clearAllData = async () => {
     Alert.alert(
@@ -151,6 +159,32 @@ export default function DebugPanel() {
     }
   };
 
+  const cancelSubscription = async () => {
+    Alert.alert(
+      'Cancel Subscription',
+      'This will cancel your subscription. Are you sure?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Cancel Subscription',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              setIsLoading(true);
+              await Purchases.invalidateCustomerInfoCache();
+              Alert.alert('Success', 'Subscription invalidated! (Debug only)');
+            } catch (error) {
+              console.error('Error canceling subscription:', error);
+              Alert.alert('Error', 'Failed to cancel subscription');
+            } finally {
+              setIsLoading(false);
+            }
+          }
+        }
+      ]
+    );
+  };
+
   const signOut = async () => {
     Alert.alert(
       'Sign Out',
@@ -211,6 +245,7 @@ export default function DebugPanel() {
             <Text className="text-sm">• History hint shown: {flagStore.flags.historyHintShown ? 'Yes' : 'No'}</Text>
             <Text className="text-sm">• Flags loading: {flagStore.loading ? 'Yes' : 'No'}</Text>
             <Text className="text-sm">• Auth: {authStore.authenticated ? `Signed in (${authStore.user?.email || 'No email'})` : authStore.isAnonymous ? 'Anonymous' : 'Not signed in'}</Text>
+            <Text className="text-sm">• Subscription: {productStore.isEnabled ? 'Active' : 'Inactive'}</Text>
           </View>
 
           {/* Data Management */}
@@ -240,10 +275,19 @@ export default function DebugPanel() {
             <TouchableOpacity
               onPress={clearAllData}
               disabled={isLoading}
-              className="bg-red-500 p-3 rounded"
+              className="bg-red-500 p-3 rounded mb-2"
             >
               <Text className="text-white text-center font-medium">
                 Clear ALL Data (Things + Flags)
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={syncData}
+              className="bg-blue-500 p-3 rounded mb-2"
+            >
+              <Text className="text-white text-center font-medium">
+                Sync Database
               </Text>
             </TouchableOpacity>
           </View>
@@ -305,6 +349,25 @@ export default function DebugPanel() {
                 </TouchableOpacity>
               </View>
             </View>
+          </View>
+
+          {/* Subscription Management */}
+          <View className="mb-6">
+            <Text className="font-semibold mb-3">Subscription Management:</Text>
+            
+            <TouchableOpacity
+              onPress={cancelSubscription}
+              disabled={isLoading}
+              className="bg-orange-500 p-3 rounded mb-2"
+            >
+              <Text className="text-white text-center font-medium">
+                {isLoading ? 'Canceling...' : 'Cancel Subscription (Debug)'}
+              </Text>
+            </TouchableOpacity>
+            
+            <Text className="text-xs text-gray-500 text-center">
+              Invalidates customer info cache for testing
+            </Text>
           </View>
 
           {/* Auth Management */}

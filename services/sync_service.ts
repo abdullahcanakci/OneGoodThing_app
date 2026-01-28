@@ -13,7 +13,7 @@ export default async function syncDatabase() {
   await synchronize({
     database,
     pullChanges: async ({ lastPulledAt, schemaVersion, migration }) => {
-      const urlParams = `last_pulled_at=${lastPulledAt}&schema_version=${schemaVersion}&migration=${encodeURIComponent(
+      const urlParams = `lastPulledAt=${lastPulledAt}&schema_version=${schemaVersion}&migration=${encodeURIComponent(
         JSON.stringify(migration),
       )}`
       const response = await fetch(getApiUrl(`sync/pull?${urlParams}`), {
@@ -29,7 +29,7 @@ export default async function syncDatabase() {
     },
     pushChanges: async ({ changes, lastPulledAt }) => {
       console.log(JSON.stringify(changes))
-      const response = await fetch(getApiUrl(`sync/push?last_pulled_at=${lastPulledAt}`), {
+      const response = await fetch(getApiUrl(`sync/push?lastPulledAt=${lastPulledAt}`), {
         method: 'POST',
         body: JSON.stringify({ changes, lastPulledAt }),
         headers,

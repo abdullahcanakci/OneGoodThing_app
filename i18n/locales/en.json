@@ -56,10 +56,11 @@
   },
   "paywall": {
     "headline": "These are starting to add up.",
-    "body_line1": "Right now, they live on this device.",
+    "body_line1": "For now, they live only on this device",
     "body_line2": "",
-    "body_line3": "If you want them backed up\nand safe across devices,\nyou can enable that anytime.",
-    "primary_action": "Keep them forever — €4.99 / year",
+    "body_line3": "If you want them backed up and available across devices,\nyou can enable that anytime.",
+    "primary_action": "Keep them safe — {{price}} / year",
+    "footer": "Backup & sync can be turned on in Settings\n Requires an active subscription and Sign in with Apple",
     "secondary_action": "Not now",
     "purchase_success_title": "Backup Enabled",
     "purchase_success": "I'll keep this safe for you."
