@@ -28,7 +28,6 @@ const parsers: { [K in FlagName]: (v: string) => FlagDefinitions[K] } = {
 
 
 export const useFlagStore = create<FlagStore>((set) => {
-  // Load flags once on initialization
   database
     .get<Flag>('flags')
     .query()

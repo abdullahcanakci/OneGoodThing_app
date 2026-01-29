@@ -48,7 +48,13 @@
       ],
       "expo-sqlite",
       "expo-apple-authentication",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F6F5F2"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

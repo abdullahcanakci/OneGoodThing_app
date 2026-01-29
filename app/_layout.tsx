@@ -1,6 +1,7 @@
 import '@/assets/style/global.css';
 import { SafeAreaView } from '@/components/SafeAreaView';
 import '@/i18n';
+import syncDatabase from '@/services/sync_service';
 import { useAuthStore } from '@/stores/authStore';
 import { useFlagStore } from '@/stores/flagStore';
 import { useProductStore } from '@/stores/productStore';
@@ -14,12 +15,14 @@ import {
   useFonts
 } from '@expo-google-fonts/poppins';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import Purchases from 'react-native-purchases';
+import Purchases, { LOG_LEVEL } from 'react-native-purchases';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+SplashScreen.setOptions({
+  duration: 1000,
+  fade: true,
+});
 
 export default function RootLayout() {
   let [fontsLoaded] = useFonts({
@@ -33,7 +36,7 @@ export default function RootLayout() {
 
   const { loading } = useFlagStore()
   const { user, initializeAuth } = useAuthStore()
-  const { initialize } = useProductStore()
+  const { initialize, isEnabled } = useProductStore()
 
   useEffect(() => {
     initializeAuth()
@@ -47,9 +50,24 @@ export default function RootLayout() {
     const iosApiTestKey = 'test_jzbocJZNxKcIKpBEOonXufjYolD';
     const iosApiKey = 'appl_JCKmNNpePSGhrzNZinFQYrUezBr';
 
+    Purchases.setLogLevel(LOG_LEVEL.INFO)
     Purchases.configure({ apiKey: iosApiKey, appUserID: user.id });
     initialize()
   }, [user?.id])
+
+  useEffect(() => {
+
+    (async () => {
+      if (isEnabled) {
+        await syncDatabase()
+      }
+    })()
+
+  }, [isEnabled])
+
+  if (loading || !fontsLoaded) {
+    return null
+  }
 
   return (
     <>

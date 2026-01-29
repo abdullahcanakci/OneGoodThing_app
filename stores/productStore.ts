@@ -20,7 +20,7 @@ export const useProductStore = create<ProductStore>((set) => ({
   initialize: async () => {
     try {
       const customerInfo = await Purchases.getCustomerInfo();
-
+      console.log(customerInfo)
       set({ isEnabled: hasActiveEntitlement(customerInfo) });
 
       Purchases.addCustomerInfoUpdateListener((info) => {

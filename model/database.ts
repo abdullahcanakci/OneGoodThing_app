@@ -31,4 +31,10 @@ const database = new Database({
   ],
 })
 
+export async function resetDatabase() {
+  await database.write(async () => {
+    await database.unsafeResetDatabase()
+  })
+}
+
 export default database
